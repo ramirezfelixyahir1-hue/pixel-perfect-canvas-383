@@ -35,47 +35,43 @@ function Home() {
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 gradient-hero" />
-        <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-8 md:pt-12 pb-16">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 z-10 order-2 lg:order-1">
-              <p className="font-heading text-ember tracking-[0.4em] text-sm mb-4">NUEVO DROP</p>
-              <h1 className="font-display text-7xl md:text-8xl leading-[0.9] text-foreground text-shadow-glow">
-                Dark<br/>Knight
-              </h1>
-              <p className="text-muted-foreground mt-6 max-w-md">
-                Una colección forjada para los que entrenan en silencio y golpean en serio. Tela técnica, gráficos tonales, alma negra.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <button className="bg-ember text-primary-foreground font-heading tracking-widest px-8 py-4 hover:opacity-90 transition-all animate-pulse-glow inline-flex items-center gap-2">
-                  COMPRAR AHORA <ArrowRight size={18} />
-                </button>
-                <Link to="/colecciones" className="border border-border px-8 py-4 font-heading tracking-widest hover:border-ember hover:text-ember transition-colors">
-                  VER COLECCIÓN
-                </Link>
-              </div>
-              <div className="mt-10 flex items-center gap-6 text-xs text-muted-foreground font-heading tracking-widest">
-                <span className="flex items-center gap-2"><Truck size={14} className="text-ember" /> ENVÍO GRATIS</span>
-                <span className="flex items-center gap-2"><Shield size={14} className="text-ember" /> 30 DÍAS</span>
-              </div>
+      <section className="relative overflow-hidden min-h-[90vh] flex items-center">
+        <img
+          src={heroImage}
+          alt="Dark Knight collection — black gym tee front and back en gimnasio oscuro"
+          className="absolute inset-0 w-full h-full object-cover"
+          width={1920}
+          height={1080}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-background/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-24 md:py-32 w-full">
+          <div className="max-w-xl">
+            <p className="font-heading text-ember tracking-[0.4em] text-sm mb-4">NUEVO DROP</p>
+            <h1 className="font-display text-7xl md:text-9xl leading-[0.9] text-foreground text-shadow-glow">
+              Dark<br/>Knight
+            </h1>
+            <p className="text-muted-foreground mt-6 max-w-md">
+              Una colección forjada para los que entrenan en silencio y golpean en serio. Tela técnica, gráficos tonales, alma negra.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button className="bg-ember text-primary-foreground font-heading tracking-widest px-8 py-4 hover:opacity-90 transition-all animate-pulse-glow inline-flex items-center gap-2">
+                COMPRAR AHORA <ArrowRight size={18} />
+              </button>
+              <Link to="/colecciones" className="border border-border bg-background/40 backdrop-blur-sm px-8 py-4 font-heading tracking-widest hover:border-ember hover:text-ember transition-colors">
+                VER COLECCIÓN
+              </Link>
             </div>
-            <div className="lg:col-span-8 order-1 lg:order-2 relative">
-              <div className="absolute -inset-10 bg-ember/10 blur-3xl rounded-full" />
-              <img
-                src={heroImage}
-                alt="Dark Knight collection — black gym tee front and back"
-                className="relative w-full h-auto"
-                width={1920}
-                height={1080}
-              />
+            <div className="mt-10 flex items-center gap-6 text-xs text-muted-foreground font-heading tracking-widest">
+              <span className="flex items-center gap-2"><Truck size={14} className="text-ember" /> ENVÍO GRATIS</span>
+              <span className="flex items-center gap-2"><Shield size={14} className="text-ember" /> 30 DÍAS</span>
             </div>
           </div>
         </div>
         {/* embers */}
-        <div className="absolute bottom-10 left-10 w-2 h-2 bg-ember rounded-full animate-ember opacity-60" />
-        <div className="absolute bottom-32 right-20 w-1.5 h-1.5 bg-ember rounded-full animate-ember opacity-50" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-40 left-1/3 w-1 h-1 bg-ember rounded-full animate-ember opacity-40" style={{ animationDelay: '2s' }} />
+        <div className="absolute bottom-10 left-10 w-2 h-2 bg-ember rounded-full animate-ember opacity-60 z-10" />
+        <div className="absolute bottom-32 right-20 w-1.5 h-1.5 bg-ember rounded-full animate-ember opacity-50 z-10" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-40 left-1/3 w-1 h-1 bg-ember rounded-full animate-ember opacity-40 z-10" style={{ animationDelay: '2s' }} />
       </section>
 
       {/* MARQUEE */}
