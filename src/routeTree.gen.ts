@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResenasRouteImport } from './routes/resenas'
 import { Route as MujerRouteImport } from './routes/mujer'
 import { Route as HombreRouteImport } from './routes/hombre'
 import { Route as ColeccionesRouteImport } from './routes/colecciones'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResenasRoute = ResenasRouteImport.update({
   id: '/resenas',
   path: '/resenas',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/hombre': typeof HombreRoute
   '/mujer': typeof MujerRoute
   '/resenas': typeof ResenasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/hombre': typeof HombreRoute
   '/mujer': typeof MujerRoute
   '/resenas': typeof ResenasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,27 @@ export interface FileRoutesById {
   '/hombre': typeof HombreRoute
   '/mujer': typeof MujerRoute
   '/resenas': typeof ResenasRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/colecciones' | '/hombre' | '/mujer' | '/resenas'
+  fullPaths:
+    | '/'
+    | '/colecciones'
+    | '/hombre'
+    | '/mujer'
+    | '/resenas'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/colecciones' | '/hombre' | '/mujer' | '/resenas'
-  id: '__root__' | '/' | '/colecciones' | '/hombre' | '/mujer' | '/resenas'
+  to: '/' | '/colecciones' | '/hombre' | '/mujer' | '/resenas' | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/colecciones'
+    | '/hombre'
+    | '/mujer'
+    | '/resenas'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,10 +99,18 @@ export interface RootRouteChildren {
   HombreRoute: typeof HombreRoute
   MujerRoute: typeof MujerRoute
   ResenasRoute: typeof ResenasRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resenas': {
       id: '/resenas'
       path: '/resenas'
@@ -125,6 +155,7 @@ const rootRouteChildren: RootRouteChildren = {
   HombreRoute: HombreRoute,
   MujerRoute: MujerRoute,
   ResenasRoute: ResenasRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
