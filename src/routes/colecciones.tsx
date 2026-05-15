@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import teeImage from "@/assets/product-tee-front.jpg";
+import darkKnightTeeImage from "@/assets/dark-knight-tee.png";
 import hoodieImage from "@/assets/product-hoodie.jpg";
-import tankImage from "@/assets/product-tank.jpg";
+import ironTankImage from "@/assets/iron-tank.png";
 
 export const Route = createFileRoute("/colecciones")({
   head: () => ({
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/colecciones")({
 });
 
 const collections = [
-  { name: "Dark Knight", img: teeImage, items: 12, desc: "El drop más reciente. Negro sobre negro." },
+  { name: "Dark Knight", img: darkKnightTeeImage, items: 12, desc: "El drop más reciente. Negro sobre negro." },
   { name: "Forge Series", img: hoodieImage, items: 8, desc: "Hoodies y capas para entrenar en frío." },
-  { name: "Iron Core", img: tankImage, items: 14, desc: "Esenciales para el día a día en el gym." },
+  { name: "Iron Core", img: ironTankImage, items: 14, desc: "Esenciales para el día a día en el gym." },
 ];
 
 function Page() {

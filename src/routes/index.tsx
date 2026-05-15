@@ -4,9 +4,9 @@ import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { ArrowRight, Flame, Shield, Truck } from "lucide-react";
 import heroImage from "@/assets/hero-reference.png";
-import teeImage from "@/assets/product-tee-front.jpg";
+import darkKnightTeeImage from "@/assets/dark-knight-tee.png";
 import hoodieImage from "@/assets/product-hoodie.jpg";
-import tankImage from "@/assets/product-tank.jpg";
+import ironTankImage from "@/assets/iron-tank.png";
 import athleteImage from "@/assets/athlete-training.jpg";
 
 export const Route = createFileRoute("/")({
@@ -24,9 +24,9 @@ export const Route = createFileRoute("/")({
 });
 
 const products = [
-  { id: 1, name: "Dark Knight Tee", price: "$649", img: teeImage, tag: "NUEVO" },
+  { id: 1, name: "Dark Knight Tee", price: "$649", img: darkKnightTeeImage, tag: "NUEVO" },
   { id: 2, name: "Forge Hoodie", price: "$1,299", img: hoodieImage, tag: "DROP" },
-  { id: 3, name: "Iron Tank", price: "$549", img: tankImage, tag: null },
+  { id: 3, name: "Iron Tank", price: "$549", img: ironTankImage, tag: null },
 ];
 
 function Home() {
@@ -155,7 +155,7 @@ function Home() {
         <div className="grid md:grid-cols-2 gap-6">
           {[
             { to: "/hombre" as const, label: "Hombre", img: athleteImage },
-            { to: "/mujer" as const, label: "Mujer", img: tankImage },
+            { to: "/mujer" as const, label: "Mujer", img: ironTankImage },
           ].map((c) => (
             <Link key={c.to} to={c.to} className="group relative aspect-[4/5] md:aspect-[16/10] overflow-hidden block">
               <img src={c.img} alt={c.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />

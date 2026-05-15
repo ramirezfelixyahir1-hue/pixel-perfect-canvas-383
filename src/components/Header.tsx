@@ -6,14 +6,13 @@ import { Logo } from "./Logo";
 const nav = [
   { to: "/colecciones", label: "Colecciones" },
   { to: "/hombre", label: "Hombre" },
-  { to: "/mujer", label: "Mujer" },
   { to: "/resenas", label: "Reseñas" },
 ] as const;
 
 export function AnnouncementBar() {
   return (
     <div className="bg-ember text-primary-foreground text-center text-sm md:text-base font-heading tracking-widest py-2 px-4">
-      🚚 ENVÍO GRATIS INTERNACIONAL · FORJADOS EN EL INFIERNO
+      🚚 ENVÍO GRATIS INTERNACIONAL
     </div>
   );
 }

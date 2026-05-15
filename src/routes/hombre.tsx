@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
-import teeImage from "@/assets/product-tee-front.jpg";
+import darkKnightTeeImage from "@/assets/dark-knight-tee.png";
 import hoodieImage from "@/assets/product-hoodie.jpg";
-import tankImage from "@/assets/product-tank.jpg";
+import ironTankImage from "@/assets/iron-tank.png";
 import athleteImage from "@/assets/athlete-training.jpg";
 
 export const Route = createFileRoute("/hombre")({
@@ -21,12 +21,9 @@ export const Route = createFileRoute("/hombre")({
 });
 
 const items = [
-  { name: "Dark Knight Tee", price: "$649", img: teeImage },
+  { name: "Dark Knight Tee", price: "$649", img: darkKnightTeeImage },
   { name: "Forge Hoodie", price: "$1,299", img: hoodieImage },
-  { name: "Iron Tank", price: "$549", img: tankImage },
-  { name: "Battle Tee", price: "$649", img: teeImage },
-  { name: "Inferno Hoodie", price: "$1,399", img: hoodieImage },
-  { name: "Underground Tank", price: "$549", img: tankImage },
+  { name: "Iron Tank", price: "$549", img: ironTankImage },
 ];
 
 function Page() {
